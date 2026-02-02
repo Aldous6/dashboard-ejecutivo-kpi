@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SuperStore Executive Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Ventas y operaciones</p>
+          <h1>SuperStore Pulse</h1>
+          <p class="subtitle">
+            Panel ejecutivo con crecimiento, rentabilidad y eficiencia
+            operativa.
+          </p>
+        </div>
+        <div class="hero-badge">
+          <span>Actualizado</span>
+          <strong>Automatico</strong>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div>
+          <h2>Panel de Personalizacion</h2>
+          <p>
+            Cambia rapidamente el look desde <code>styles.css</code> con
+            variables como <code>--accent</code>, <code>--card</code> y
+            <code>--shadow</code>. Reordena secciones moviendo bloques
+            <code>&lt;section&gt;</code> completos.
+          </p>
+        </div>
+        <div class="panel-tags">
+          <span>Layout modular</span>
+          <span>Cards reutilizables</span>
+          <span>Graficas listas</span>
+        </div>
+      </section>
+
+      <section class="section" data-section="kpis">
+        <div class="section-header">
+          <div>
+            <h2>KPIs Ejecutivos</h2>
+            <p>Resumen de valor, rentabilidad y eficiencia.</p>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <article class="card kpi-card">
+            <p class="kpi-label">Ventas Totales</p>
+            <p id="kpi-ventas" class="kpi-value">$0.00</p>
+            <p class="kpi-footnote">Incluye todas las categorias.</p>
+          </article>
+          <article class="card kpi-card">
+            <p class="kpi-label">Profit Total</p>
+            <p id="kpi-profit" class="kpi-value">$0.00</p>
+            <p class="kpi-footnote">Rentabilidad acumulada.</p>
+          </article>
+          <article class="card kpi-card">
+            <p class="kpi-label">Margen</p>
+            <p id="kpi-margen" class="kpi-value">0%</p>
+            <p class="kpi-footnote">Profit sobre ventas.</p>
+          </article>
+          <article class="card kpi-card">
+            <p class="kpi-label">Ordenes</p>
+            <p id="kpi-ordenes" class="kpi-value">0</p>
+            <p class="kpi-footnote">Pedidos unicos procesados.</p>
+          </article>
+          <article class="card kpi-card">
+            <p class="kpi-label">Ticket Promedio</p>
+            <p id="kpi-ticket" class="kpi-value">$0.00</p>
+            <p class="kpi-footnote">Promedio por orden.</p>
+          </article>
+          <article class="card kpi-card">
+            <p class="kpi-label">Clientes Unicos</p>
+            <p id="kpi-clientes" class="kpi-value">0</p>
+            <p class="kpi-footnote">Base activa de clientes.</p>
+          </article>
+          <article class="card kpi-card">
+            <p class="kpi-label">Descuento Promedio</p>
+            <p id="kpi-descuento" class="kpi-value">0%</p>
+            <p class="kpi-footnote">Promedio de descuentos.</p>
+          </article>
+          <article class="card kpi-card">
+            <p class="kpi-label">Dias de Envio</p>
+            <p id="kpi-envio" class="kpi-value">0</p>
+            <p class="kpi-footnote">Promedio de dias.</p>
+          </article>
+          <article class="card kpi-card">
+            <p class="kpi-label">Unidades Vendidas</p>
+            <p id="kpi-cantidad" class="kpi-value">0</p>
+            <p class="kpi-footnote">Cantidad total.</p>
+          </article>
+          <article class="card kpi-card highlight">
+            <p class="kpi-label">Crecimiento Mensual</p>
+            <p id="kpi-crecimiento" class="kpi-value">0%</p>
+            <p class="kpi-footnote">Ultimo mes vs. mes previo.</p>
+          </article>
+          <article class="card kpi-card">
+            <p class="kpi-label">Mejor Mes</p>
+            <p id="kpi-mejor-mes" class="kpi-value">-</p>
+            <p id="kpi-mejor-mes-valor" class="kpi-footnote">$0.00</p>
+          </article>
+          <article class="card kpi-card">
+            <p class="kpi-label">Peor Mes</p>
+            <p id="kpi-peor-mes" class="kpi-value">-</p>
+            <p id="kpi-peor-mes-valor" class="kpi-footnote">$0.00</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="grid-two">
+        <article class="card executive-card">
+          <h2>Resumen Ejecutivo</h2>
+          <ul class="insights">
+            <li id="insight-1">Cargando insights...</li>
+            <li id="insight-2">Cargando insights...</li>
+            <li id="insight-3">Cargando insights...</li>
+          </ul>
+        </article>
+        <article class="card executive-card">
+          <h2>Indicadores Rapidos</h2>
+          <div class="mini-kpis">
+            <div>
+              <span class="mini-label">Promedio Mensual</span>
+              <strong id="mini-promedio">$0.00</strong>
+            </div>
+            <div>
+              <span class="mini-label">Variabilidad</span>
+              <strong id="mini-variabilidad">-</strong>
+            </div>
+            <div>
+              <span class="mini-label">Meses Analizados</span>
+              <strong id="mini-meses">0</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" data-section="trends">
+        <div class="section-header">
+          <div>
+            <h2>Tendencias Principales</h2>
+            <p>Evolucion de ventas y profit mes a mes.</p>
+          </div>
+        </div>
+        <div class="chart-grid">
+          <article class="card chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Ventas por Mes</h3>
+                <p>Serie historica con foco en estacionalidad.</p>
+              </div>
+              <div class="legend-chip">
+                <span></span>
+                Ventas
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="sales-chart-line"></canvas>
+            </div>
+          </article>
+          <article class="card chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Profit por Mes</h3>
+                <p>Rentabilidad mensual y momentum.</p>
+              </div>
+              <div class="legend-chip alt">
+                <span></span>
+                Profit
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="profit-chart-line"></canvas>
+            </div>
+          </article>
+          <article class="card chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Distribucion Mensual</h3>
+                <p>Comparativo para detectar picos y valles.</p>
+              </div>
+              <div class="legend-chip">
+                <span></span>
+                Ventas
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="sales-chart-bar"></canvas>
+            </div>
+          </article>
+          <article class="card chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Ventas Anuales</h3>
+                <p>Vision de largo plazo.</p>
+              </div>
+              <div class="legend-chip alt">
+                <span></span>
+                Ventas
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="yearly-chart"></canvas>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" data-section="breakdown">
+        <div class="section-header">
+          <div>
+            <h2>Desglose Comercial</h2>
+            <p>Donde se genera el valor: categorias, regiones y segmentos.</p>
+          </div>
+        </div>
+        <div class="chart-grid">
+          <article class="card chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Ventas por Categoria</h3>
+                <p>Prioriza el portafolio mas rentable.</p>
+              </div>
+              <div class="legend-chip">
+                <span></span>
+                Ventas
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="category-chart"></canvas>
+            </div>
+          </article>
+          <article class="card chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Ventas por Region</h3>
+                <p>Comparativo geografico.</p>
+              </div>
+              <div class="legend-chip alt">
+                <span></span>
+                Ventas
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="region-chart"></canvas>
+            </div>
+          </article>
+          <article class="card chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Ventas por Segmento</h3>
+                <p>Balance entre Consumer, Corporate y Home Office.</p>
+              </div>
+              <div class="legend-chip soft">
+                <span></span>
+                Ventas
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="segment-chart"></canvas>
+            </div>
+          </article>
+          <article class="card chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Ordenes por Ship Mode</h3>
+                <p>Ritmo operativo y nivel de servicio.</p>
+              </div>
+              <div class="legend-chip soft">
+                <span></span>
+                Ordenes
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="shipmode-chart"></canvas>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" data-section="tables">
+        <div class="section-header">
+          <div>
+            <h2>Rankings y Trimestres</h2>
+            <p>Lecturas ejecutivas para decisiones rapidas.</p>
+          </div>
+        </div>
+        <div class="table-grid">
+          <article class="card table-card">
+            <div class="chart-header">
+              <div>
+                <h3>Comparativo por Trimestre</h3>
+                <p>Performance acumulada y variacion.</p>
+              </div>
+              <div class="legend-chip alt">
+                <span></span>
+                Ventas
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Trimestre</th>
+                    <th>Ventas</th>
+                    <th>Participacion</th>
+                    <th>Vs. Trimestre Anterior</th>
+                  </tr>
+                </thead>
+                <tbody id="quarter-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="card table-card">
+            <div class="chart-header">
+              <div>
+                <h3>Top Productos</h3>
+                <p>Los 10 productos con mayor ventas.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Ventas</th>
+                    <th>Profit</th>
+                  </tr>
+                </thead>
+                <tbody id="top-products-body"></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="card table-card">
+            <div class="chart-header">
+              <div>
+                <h3>Top Clientes</h3>
+                <p>Clientes de mayor aporte.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cliente</th>
+                    <th>Ventas</th>
+                    <th>Profit</th>
+                  </tr>
+                </thead>
+                <tbody id="top-customers-body"></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="card table-card">
+            <div class="chart-header">
+              <div>
+                <h3>Top Subcategorias</h3>
+                <p>Segmentos de producto clave.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Subcategoria</th>
+                    <th>Ventas</th>
+                    <th>Profit</th>
+                  </tr>
+                </thead>
+                <tbody id="top-subcategories-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
